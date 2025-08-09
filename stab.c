@@ -195,13 +195,13 @@ STAB *stab;
     return stab->stab_val;
 }
 
-stabset(stab,str)
+int stabset(stab,str)
 register STAB *stab;
 STR *str;
 {
     char *s;
     int i;
-    int sighandler();
+    void sighandler();
 
     if (stab->stab_flags & SF_VMAGIC) {
 	switch (stab->stab_name[0]) {
@@ -335,7 +335,7 @@ STR *str;
     }
 }
 
-whichsig(signame)
+int whichsig(signame)
 char *signame;
 {
     register char **sigv;
@@ -346,7 +346,7 @@ char *signame;
     return 0;
 }
 
-sighandler(sig)
+void sighandler(sig)
 int sig;
 {
     STAB *stab;

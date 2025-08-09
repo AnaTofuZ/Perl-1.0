@@ -10,7 +10,7 @@
 
 /* Print out the version number. */
 
-version()
+int version()
 {
     extern char rcsid[];
 

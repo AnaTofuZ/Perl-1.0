@@ -128,7 +128,7 @@ char *key;
     return FALSE;
 }
 
-hsplit(tb)
+int hsplit(tb)
 HASH *tb;
 {
     int oldsize = tb->tbl_max + 1;
@@ -237,7 +237,7 @@ register HASH *tb;
 }
 #endif
 
-hiterinit(tb)
+int hiterinit(tb)
 register HASH *tb;
 {
     tb->tbl_riter = -1;

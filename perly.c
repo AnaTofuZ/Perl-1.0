@@ -67,7 +67,7 @@ char *e_tmpname;
 FILE *e_fp = Nullfp;
 ARG *l();
 
-main(argc,argv,env)
+int main(argc,argv,env)
 register int argc;
 register char **argv;
 register char **env;
@@ -276,7 +276,7 @@ LOC_SED " -e '/^[^#]/b' \
     exit(0);
 }
 
-magicalize(list)
+int magicalize(list)
 register char *list;
 {
     register STAB *stab;
@@ -307,7 +307,7 @@ unsigned int cmdline = 65535;
 #define FUN3(f) return(yylval.ival = f,expectterm = FALSE,bufptr = s,(int)FUNC3)
 #define SFUN(f) return(yylval.ival=f,expectterm = FALSE,bufptr = s,(int)STABFUN)
 
-yylex()
+int yylex()
 {
     register char *s = bufptr;
     register char *d;
@@ -1518,6 +1518,7 @@ int fliporflop;
 
 ARG *
 mod_match(type,left,pat)
+register int type;
 register ARG *left;
 register ARG *pat;
 {
@@ -1631,7 +1632,7 @@ register CMD *cmd;
     return cmd;
 }
 
-yyerror(s)
+int yyerror(s)
 char *s;
 {
     char tmpbuf[128];
@@ -2322,6 +2323,8 @@ register ARG *arg;
 
 ARG *
 addflags(i,flags,arg)
+int i;
+int flags;
 register ARG *arg;
 {
     arg[i].arg_flags |= flags;
@@ -2698,7 +2701,7 @@ STR *str;
     return str;
 }
 
-cmd_free(cmd)
+int cmd_free(cmd)
 register CMD *cmd;
 {
     register CMD *tofree;
@@ -2737,7 +2740,7 @@ register CMD *cmd;
     }
 }
 
-arg_free(arg)
+int arg_free(arg)
 register ARG *arg;
 {
     register int i;
@@ -2773,7 +2776,7 @@ register ARG *arg;
     free_arg(arg);
 }
 
-spat_free(spat)
+int spat_free(spat)
 register SPAT *spat;
 {
     register SPAT *sp;

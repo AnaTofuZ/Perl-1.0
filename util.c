@@ -87,7 +87,7 @@ MEM_SIZE size;
 
 /* safe version of free */
 
-safefree(where)
+int safefree(where)
 char *where;
 {
 #ifdef DEBUGGING
@@ -219,7 +219,7 @@ int newlen;
 }
 
 /*VARARGS1*/
-fatal(pat,a1,a2,a3,a4)
+int fatal(pat,a1,a2,a3,a4)
 char *pat,*a1,*a2,*a3,*a4;
 {
     extern FILE *e_fp;

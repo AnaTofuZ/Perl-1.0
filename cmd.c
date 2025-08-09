@@ -472,7 +472,7 @@ char *pat;
 }
 #endif
 
-copyopt(cmd,which)
+int copyopt(cmd,which)
 register CMD *cmd;
 register CMD *which;
 {

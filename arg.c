@@ -623,7 +623,7 @@ int whence;
     return fseek(stio->fp, pos, whence) >= 0;
 }
 
-do_stat(arg,sarg,retary)
+int do_stat(arg,sarg,retary)
 register ARG *arg;
 register STR **sarg;
 STR ***retary;
@@ -679,7 +679,7 @@ STR ***retary;
     return max;
 }
 
-do_tms(retary)
+int do_tms(retary)
 STR ***retary;
 {
     register ARRAY *ary;
@@ -715,7 +715,7 @@ STR ***retary;
     return max;
 }
 
-do_time(tmbuf,retary)
+int do_time(tmbuf,retary)
 struct tm *tmbuf;
 STR ***retary;
 {
@@ -964,7 +964,7 @@ register ARRAY *ary;
     return str;
 }
 
-do_unshift(arg,ary)
+int do_unshift(arg,ary)
 register ARG *arg;
 register ARRAY *ary;
 {
@@ -987,7 +987,7 @@ register ARRAY *ary;
     safefree((char*)tmpary);
 }
 
-apply(type,arg,sarg)
+int apply(type,arg,sarg)
 int type;
 register ARG *arg;
 STR **sarg;
@@ -1227,7 +1227,7 @@ STR ***retary;
     return retstr;
 }
 
-init_eval()
+int init_eval()
 {
     register int i;
 

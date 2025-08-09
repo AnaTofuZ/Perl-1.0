@@ -22,7 +22,7 @@ if (d - orec->o_str + (allow) >= curlen) { \
     curlen = orec->o_len - 2; \
 }
 
-format(orec,fcmd)
+int format(orec,fcmd)
 register struct outrec *orec;
 register FCMD *fcmd;
 {
@@ -220,7 +220,7 @@ register FCMD *fcmd;
     *d++ = '\0';
 }
 
-countlines(s)
+int countlines(s)
 register char *s;
 {
     register int count = 0;
@@ -232,7 +232,7 @@ register char *s;
     return count;
 }
 
-do_write(orec,stio)
+int do_write(orec,stio)
 struct outrec *orec;
 register STIO *stio;
 {

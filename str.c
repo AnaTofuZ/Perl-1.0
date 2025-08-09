@@ -67,7 +67,7 @@ register char *s;
     }
 }
 
-str_numset(str,num)
+int str_numset(str,num)
 register STR *str;
 double num;
 {
@@ -125,7 +125,7 @@ register STR *str;
     return str->str_nval;
 }
 
-str_sset(dstr,sstr)
+int str_sset(dstr,sstr)
 STR *dstr;
 register STR *sstr;
 {
@@ -139,7 +139,7 @@ register STR *sstr;
 	str_nset(dstr,"",0);
 }
 
-str_nset(str,ptr,len)
+int str_nset(str,ptr,len)
 register STR *str;
 register char *ptr;
 register int len;
@@ -152,7 +152,7 @@ register int len;
     str->str_pok = 1;		/* validate pointer */
 }
 
-str_set(str,ptr)
+int str_set(str,ptr)
 register STR *str;
 register char *ptr;
 {
@@ -168,7 +168,7 @@ register char *ptr;
     str->str_pok = 1;		/* validate pointer */
 }
 
-str_chop(str,ptr)	/* like set but assuming ptr is in str */
+int str_chop(str,ptr)	/* like set but assuming ptr is in str */
 register STR *str;
 register char *ptr;
 {
@@ -180,7 +180,7 @@ register char *ptr;
     str->str_pok = 1;		/* validate pointer */
 }
 
-str_ncat(str,ptr,len)
+int str_ncat(str,ptr,len)
 register STR *str;
 register char *ptr;
 register int len;
@@ -195,7 +195,7 @@ register int len;
     str->str_pok = 1;		/* validate pointer */
 }
 
-str_scat(dstr,sstr)
+int str_scat(dstr,sstr)
 STR *dstr;
 register STR *sstr;
 {
@@ -324,7 +324,7 @@ register STR *str;
     freestrroot = str;
 }
 
-str_len(str)
+int str_len(str)
 register STR *str;
 {
     if (!str)
